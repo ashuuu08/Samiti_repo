@@ -1,22 +1,32 @@
 package com.samiti.app.repositories;
 
 import android.content.Context;
+import com.samiti.app.BuildConfig;
 import com.samiti.app.models.Announcement;
+import com.samiti.app.models.CommitteeMember;
+import com.samiti.app.models.FinanceRecord;
+import com.samiti.app.models.GalleryItem;
 import com.samiti.app.models.Meeting;
 import com.samiti.app.network.SupabaseClient;
 import com.samiti.app.network.SupabaseRestService;
+import com.samiti.app.network.SupabaseStorageService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class ContentRepository {
     private final SupabaseRestService restService;
+    private final SupabaseStorageService storageService;
 
     public ContentRepository(Context context) {
         this.restService = SupabaseClient.getClient(context).create(SupabaseRestService.class);
+        this.storageService = SupabaseClient.getClient(context).create(SupabaseStorageService.class);
     }
 
     public void getAnnouncements(MemberRepository.DataCallback<List<Announcement>> callback) {
@@ -99,6 +109,141 @@ public class ContentRepository {
 
             @Override
             public void onFailure(Call<List<Meeting>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void uploadGalleryPhoto(String fileName, byte[] bytes, MemberRepository.DataCallback<String> callback) {
+        RequestBody body = RequestBody.create(MediaType.parse("image/jpeg"), bytes);
+        storageService.uploadGalleryPhoto(fileName, "image/jpeg", "true", body).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if (response.isSuccessful()) {
+                    String baseUrl = BuildConfig.SUPABASE_URL;
+                    if (baseUrl.endsWith("/")) baseUrl = baseUrl.substring(0, baseUrl.length() - 1);
+                    callback.onSuccess(baseUrl + "/storage/v1/object/public/gallery-photos/" + fileName);
+                } else {
+                    callback.onError("Upload failed (" + response.code() + ")");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void getGallery(MemberRepository.DataCallback<List<GalleryItem>> callback) {
+        restService.getGallery("*", "event_date.desc,created_at.desc").enqueue(new Callback<List<GalleryItem>>() {
+            @Override
+            public void onResponse(Call<List<GalleryItem>> call, Response<List<GalleryItem>> response) {
+                if (response.isSuccessful() && response.body() != null) callback.onSuccess(response.body());
+                else callback.onError("Failed to load gallery");
+            }
+
+            @Override
+            public void onFailure(Call<List<GalleryItem>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void createGalleryItem(String title, String imageUrl, String eventDate, String userId, MemberRepository.DataCallback<GalleryItem> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", title);
+        payload.put("image_url", imageUrl);
+        payload.put("event_date", eventDate);
+        payload.put("created_by", userId);
+        restService.createGalleryItem(payload).enqueue(new Callback<List<GalleryItem>>() {
+            @Override
+            public void onResponse(Call<List<GalleryItem>> call, Response<List<GalleryItem>> response) {
+                if (response.isSuccessful() && response.body() != null && !response.body().isEmpty())
+                    callback.onSuccess(response.body().get(0));
+                else callback.onError("Failed to add photo");
+            }
+
+            @Override
+            public void onFailure(Call<List<GalleryItem>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void getFinanceRecords(MemberRepository.DataCallback<List<FinanceRecord>> callback) {
+        restService.getFinanceRecords("*", "record_date.desc,created_at.desc").enqueue(new Callback<List<FinanceRecord>>() {
+            @Override
+            public void onResponse(Call<List<FinanceRecord>> call, Response<List<FinanceRecord>> response) {
+                if (response.isSuccessful() && response.body() != null) callback.onSuccess(response.body());
+                else callback.onError("Failed to load finance records");
+            }
+
+            @Override
+            public void onFailure(Call<List<FinanceRecord>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void createFinanceRecord(String type, String title, String personName, double amount, String date, String notes, String userId, MemberRepository.DataCallback<FinanceRecord> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("record_type", type);
+        payload.put("title", title);
+        payload.put("person_name", personName);
+        payload.put("amount", amount);
+        payload.put("record_date", date);
+        payload.put("notes", notes);
+        payload.put("created_by", userId);
+        restService.createFinanceRecord(payload).enqueue(new Callback<List<FinanceRecord>>() {
+            @Override
+            public void onResponse(Call<List<FinanceRecord>> call, Response<List<FinanceRecord>> response) {
+                if (response.isSuccessful() && response.body() != null && !response.body().isEmpty())
+                    callback.onSuccess(response.body().get(0));
+                else callback.onError("Failed to add record");
+            }
+
+            @Override
+            public void onFailure(Call<List<FinanceRecord>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void getCommitteeMembers(MemberRepository.DataCallback<List<CommitteeMember>> callback) {
+        restService.getCommitteeMembers("*", "display_order.asc,created_at.asc").enqueue(new Callback<List<CommitteeMember>>() {
+            @Override
+            public void onResponse(Call<List<CommitteeMember>> call, Response<List<CommitteeMember>> response) {
+                if (response.isSuccessful() && response.body() != null) callback.onSuccess(response.body());
+                else callback.onError("Failed to load committee members");
+            }
+
+            @Override
+            public void onFailure(Call<List<CommitteeMember>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+
+    public void createCommitteeMember(String name, String designation, String mobile, String village, String photoUrl, int order, String userId, MemberRepository.DataCallback<CommitteeMember> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("full_name", name);
+        payload.put("designation", designation);
+        payload.put("mobile_number", mobile);
+        payload.put("village", village);
+        payload.put("photo_url", photoUrl);
+        payload.put("display_order", order);
+        payload.put("created_by", userId);
+        restService.createCommitteeMember(payload).enqueue(new Callback<List<CommitteeMember>>() {
+            @Override
+            public void onResponse(Call<List<CommitteeMember>> call, Response<List<CommitteeMember>> response) {
+                if (response.isSuccessful() && response.body() != null && !response.body().isEmpty())
+                    callback.onSuccess(response.body().get(0));
+                else callback.onError("Failed to add committee member");
+            }
+
+            @Override
+            public void onFailure(Call<List<CommitteeMember>> call, Throwable t) {
                 callback.onError(t.getMessage());
             }
         });

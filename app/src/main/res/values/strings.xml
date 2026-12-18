@@ -68,4 +68,29 @@
     <string name="empty_list">No records found</string>
     <string name="retry">Retry</string>
     <string name="loading">Loading…</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_committee">Committee</string>
+    <string name="nav_finance">Chanda/Kharch</string>
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_meetings">Meetings</string>
+
+    <string name="gallery_title">Samiti Photo Gallery</string>
+    <string name="btn_add_photo">Add Photo</string>
+    <string name="finance_title">Chanda &amp; Kharch Ledger</string>
+    <string name="total_chanda">Total Chanda</string>
+    <string name="total_kharch">Total Kharch</string>
+    <string name="net_balance">Balance</string>
+    <string name="btn_add_finance">Add Entry</string>
+    <string name="committee_title">Samiti Members &amp; Pad</string>
+    <string name="btn_add_committee">Add Member &amp; Pad</string>
+
+    <string name="settings_title">Settings &amp; Support</string>
+    <string name="settings_profile">Account Profile</string>
+    <string name="settings_language">Language (English / हिन्दी)</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_help_support">Help &amp; Support</string>
+    <string name="support_phone">9691207533</string>
+    <string name="btn_call_support">Call Support: 9691207533</string>
+    <string name="btn_settings">Settings</string>
 </resources>

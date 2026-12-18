@@ -16,4 +16,12 @@ public interface SupabaseStorageService {
             @Header("x-upsert") String upsert,
             @Body RequestBody fileBody
     );
+
+    @POST("storage/v1/object/gallery-photos/{fileName}")
+    Call<ResponseBody> uploadGalleryPhoto(
+            @Path("fileName") String fileName,
+            @Header("Content-Type") String contentType,
+            @Header("x-upsert") String upsert,
+            @Body RequestBody fileBody
+    );
 }

@@ -10,6 +10,7 @@ public class SessionManager {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_IS_ADMIN = "is_admin";
     private static final String KEY_LANG = "app_lang";
+    private static final String KEY_DARK_MODE = "dark_mode";
 
     private final SharedPreferences prefs;
 
@@ -52,11 +53,20 @@ public class SessionManager {
     }
 
     public String getLanguage() {
-        return prefs.getString(KEY_LANG, "hi");
+        return prefs.getString(KEY_LANG, "en");
+    }
+
+    public void setDarkMode(boolean enabled) {
+        prefs.edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    }
+
+    public boolean isDarkMode() {
+        return prefs.getBoolean(KEY_DARK_MODE, false);
     }
 
     public void clearSession() {
         String lang = getLanguage();
-        prefs.edit().clear().putString(KEY_LANG, lang).apply();
+        boolean dark = isDarkMode();
+        prefs.edit().clear().putString(KEY_LANG, lang).putBoolean(KEY_DARK_MODE, dark).apply();
     }
 }

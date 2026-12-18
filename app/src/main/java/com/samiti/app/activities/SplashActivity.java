@@ -15,14 +15,10 @@ public class SplashActivity extends BaseActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SessionManager session = new SessionManager(this);
-            Intent intent;
-            if (session.isLoggedIn()) {
-                intent = new Intent(this, session.isAdmin()
-                        ? AdminDashboardActivity.class
-                        : MemberDashboardActivity.class);
-            } else {
-                intent = new Intent(this, LoginActivity.class);
-            }
+            Intent intent = new Intent(this,
+                    (session.isLoggedIn() && session.isAdmin())
+                            ? AdminDashboardActivity.class
+                            : MemberDashboardActivity.class);
             startActivity(intent);
             finish();
         }, 1200);

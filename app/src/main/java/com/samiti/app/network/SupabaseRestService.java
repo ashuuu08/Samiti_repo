@@ -2,7 +2,10 @@ package com.samiti.app.network;
 
 import com.samiti.app.models.AdminRole;
 import com.samiti.app.models.Announcement;
+import com.samiti.app.models.CommitteeMember;
 import com.samiti.app.models.CorrectionRequest;
+import com.samiti.app.models.FinanceRecord;
+import com.samiti.app.models.GalleryItem;
 import com.samiti.app.models.Meeting;
 import com.samiti.app.models.Member;
 import com.samiti.app.models.VerificationResult;
@@ -65,4 +68,34 @@ public interface SupabaseRestService {
     @Headers("Prefer: return=representation")
     @POST("rest/v1/profile_correction_requests")
     Call<List<CorrectionRequest>> createCorrectionRequest(@Body Map<String, Object> payload);
+
+    @GET("rest/v1/gallery")
+    Call<List<GalleryItem>> getGallery(@Query("select") String select, @Query("order") String order);
+
+    @Headers("Prefer: return=representation")
+    @POST("rest/v1/gallery")
+    Call<List<GalleryItem>> createGalleryItem(@Body Map<String, Object> payload);
+
+    @DELETE("rest/v1/gallery")
+    Call<Void> deleteGalleryItem(@Query("id") String eqId);
+
+    @GET("rest/v1/finance_records")
+    Call<List<FinanceRecord>> getFinanceRecords(@Query("select") String select, @Query("order") String order);
+
+    @Headers("Prefer: return=representation")
+    @POST("rest/v1/finance_records")
+    Call<List<FinanceRecord>> createFinanceRecord(@Body Map<String, Object> payload);
+
+    @DELETE("rest/v1/finance_records")
+    Call<Void> deleteFinanceRecord(@Query("id") String eqId);
+
+    @GET("rest/v1/committee_members")
+    Call<List<CommitteeMember>> getCommitteeMembers(@Query("select") String select, @Query("order") String order);
+
+    @Headers("Prefer: return=representation")
+    @POST("rest/v1/committee_members")
+    Call<List<CommitteeMember>> createCommitteeMember(@Body Map<String, Object> payload);
+
+    @DELETE("rest/v1/committee_members")
+    Call<Void> deleteCommitteeMember(@Query("id") String eqId);
 }

@@ -1,6 +1,9 @@
 package com.samiti.app.activities;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -8,13 +11,17 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.bumptech.glide.Glide;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.samiti.app.R;
 import com.samiti.app.models.Member;
 import com.samiti.app.repositories.MemberRepository;
+import com.samiti.app.utils.BottomNavHelper;
+import com.samiti.app.utils.NotificationHelper;
 import com.samiti.app.utils.SessionManager;
 
 public class MemberDashboardActivity extends BaseActivity {
@@ -22,7 +29,7 @@ public class MemberDashboardActivity extends BaseActivity {
     private SwipeRefreshLayout swipeRefresh;
     private ImageView ivMemberPhoto;
     private TextView tvMemberName, tvMembershipNumber, tvStatusBadge, tvMemberDetails;
-    private MaterialButton btnCompleteRegistration, btnViewCard, btnRequestCorrection;
+    private MaterialButton btnCompleteRegistration, btnViewCard, btnRequestCorrection, btnGoToLogin, btnLogout;
 
     private SessionManager session;
     private MemberRepository memberRepository;
@@ -45,8 +52,25 @@ public class MemberDashboardActivity extends BaseActivity {
         btnCompleteRegistration = findViewById(R.id.btnCompleteRegistration);
         btnViewCard = findViewById(R.id.btnViewCard);
         btnRequestCorrection = findViewById(R.id.btnRequestCorrection);
+        btnGoToLogin = findViewById(R.id.btnGoToLogin);
+        btnLogout = findViewById(R.id.btnLogout);
+
+        btnGoToLogin.setOnClickListener(v ->
+                startActivity(new Intent(this, LoginActivity.class)));
+        findViewById(R.id.btnVerifyQr).setOnClickListener(v ->
+                startActivity(new Intent(this, VerifyMemberActivity.class)));
 
         swipeRefresh.setOnRefreshListener(this::loadProfile);
+
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        BottomNavHelper.setup(this, bottomNav, R.id.nav_home, session.isAdmin());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+        }
+        NotificationHelper.scheduleMeetingSync(this);
 
         btnCompleteRegistration.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterMemberActivity.class)));
@@ -69,6 +93,9 @@ public class MemberDashboardActivity extends BaseActivity {
 
         btnRequestCorrection.setOnClickListener(v -> showCorrectionDialog());
 
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             session.clearSession();
             Intent intent = new Intent(this, LoginActivity.class);
@@ -80,6 +107,22 @@ public class MemberDashboardActivity extends BaseActivity {
     }
 
     private void loadProfile() {
+        if (!session.isLoggedIn()) {
+            swipeRefresh.setRefreshing(false);
+            tvMemberName.setText(getString(R.string.samiti_hindi_name));
+            tvMembershipNumber.setText(getString(R.string.samiti_full_name));
+            tvStatusBadge.setText("PUBLIC");
+            tvMemberDetails.setText("Welcome! Browse Announcements, Committee, Chanda/Kharch, Gallery & Meetings below. Login or Register to get your Digital Membership Card.");
+            btnGoToLogin.setVisibility(View.VISIBLE);
+            btnCompleteRegistration.setVisibility(View.GONE);
+            btnViewCard.setVisibility(View.GONE);
+            btnRequestCorrection.setVisibility(View.GONE);
+            btnLogout.setVisibility(View.GONE);
+            return;
+        }
+
+        btnGoToLogin.setVisibility(View.GONE);
+        btnLogout.setVisibility(View.VISIBLE);
         swipeRefresh.setRefreshing(true);
         memberRepository.getOwnMember(session.getUserId(), new MemberRepository.DataCallback<Member>() {
             @Override

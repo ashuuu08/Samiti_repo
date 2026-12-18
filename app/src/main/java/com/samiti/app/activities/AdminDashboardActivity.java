@@ -64,6 +64,27 @@ public class AdminDashboardActivity extends BaseActivity {
             startActivity(intent);
         });
 
+        findViewById(R.id.btnManageGallery).setOnClickListener(v -> {
+            Intent intent = new Intent(this, GalleryActivity.class);
+            intent.putExtra("isAdmin", true);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnManageFinance).setOnClickListener(v -> {
+            Intent intent = new Intent(this, FinanceActivity.class);
+            intent.putExtra("isAdmin", true);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnManageCommittee).setOnClickListener(v -> {
+            Intent intent = new Intent(this, CommitteeActivity.class);
+            intent.putExtra("isAdmin", true);
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             session.clearSession();
             Intent intent = new Intent(this, LoginActivity.class);

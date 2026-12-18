@@ -11,12 +11,15 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.samiti.app.R;
 import com.samiti.app.adapters.MeetingAdapter;
 import com.samiti.app.models.Meeting;
 import com.samiti.app.repositories.ContentRepository;
 import com.samiti.app.repositories.MemberRepository;
+import com.samiti.app.utils.BottomNavHelper;
+import com.samiti.app.utils.NotificationHelper;
 import com.samiti.app.utils.SessionManager;
 import java.util.List;
 
@@ -47,8 +50,12 @@ public class MeetingsActivity extends BaseActivity {
         adapter = new MeetingAdapter();
         rv.setAdapter(adapter);
 
+        boolean isAdmin = session.isAdmin() || getIntent().getBooleanExtra("isAdmin", false);
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        BottomNavHelper.setup(this, bottomNav, R.id.nav_meetings, isAdmin);
+
         FloatingActionButton fab = findViewById(R.id.fabAdd);
-        if (getIntent().getBooleanExtra("isAdmin", false)) {
+        if (isAdmin) {
             fab.setVisibility(View.VISIBLE);
             fab.setOnClickListener(v -> showAddDialog());
         }
@@ -113,6 +120,12 @@ public class MeetingsActivity extends BaseActivity {
                             new MemberRepository.DataCallback<Meeting>() {
                                 @Override
                                 public void onSuccess(Meeting data) {
+                                    NotificationHelper.showMeetingNotification(
+                                            MeetingsActivity.this,
+                                            "बैठक सूचना: " + data.title,
+                                            data.meetingDate + " • " + data.meetingTime + " • " + data.venue,
+                                            (int) System.currentTimeMillis()
+                                    );
                                     loadMeetings();
                                 }
 

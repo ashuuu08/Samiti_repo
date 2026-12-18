@@ -68,4 +68,29 @@
     <string name="empty_list">कोई डेटा नहीं मिला</string>
     <string name="retry">पुनः प्रयास करें</string>
     <string name="loading">लोड हो रहा है…</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_committee">पदाधिकारी</string>
+    <string name="nav_finance">चंदा/खर्च</string>
+    <string name="nav_gallery">गैलरी</string>
+    <string name="nav_meetings">बैठकें</string>
+
+    <string name="gallery_title">समिति फोटो गैलरी</string>
+    <string name="btn_add_photo">फोटो जोड़ें</string>
+    <string name="finance_title">कुल चंदा एवं खर्च विवरण</string>
+    <string name="total_chanda">कुल चंदा</string>
+    <string name="total_kharch">कुल खर्च</string>
+    <string name="net_balance">शेष राशि</string>
+    <string name="btn_add_finance">नया विवरण जोड़ें</string>
+    <string name="committee_title">समिति सदस्य एवं पद</string>
+    <string name="btn_add_committee">सदस्य व पद जोड़ें</string>
+
+    <string name="settings_title">सेटिंग्स एवं सहायता</string>
+    <string name="settings_profile">खाता प्रोफ़ाइल</string>
+    <string name="settings_language">भाषा (English / हिन्दी)</string>
+    <string name="settings_dark_mode">डार्क मोड (Dark Mode)</string>
+    <string name="settings_help_support">सहायता एवं संपर्क</string>
+    <string name="support_phone">9691207533</string>
+    <string name="btn_call_support">सहायता कॉल: 9691207533</string>
+    <string name="btn_settings">सेटिंग्स</string>
 </resources>
