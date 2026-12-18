@@ -133,7 +133,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnScanQr"
-                style="@style/Widget.MaterialComponents.Button.TonalButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:text="@string/btn_scan_qr"
