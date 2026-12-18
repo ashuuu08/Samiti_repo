@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">श्री कृष्ण उत्सव समिति</string>
+    <string name="samiti_full_name">श्री कृष्ण उत्सव समिति, पसला, अनूपपुर</string>
+    <string name="samiti_hindi_name">श्री कृष्ण उत्सव समिति, पसला, अनूपपुर</string>
+    <string name="tagline">एकता • सेवा • संस्कृति</string>
+
+    <string name="login_title">सदस्य लॉगिन</string>
+    <string name="admin_login_title">प्रशासक लॉगिन</string>
+    <string name="email_hint">ईमेल पता</string>
+    <string name="password_hint">पासवर्ड</string>
+    <string name="btn_login">लॉगिन करें</string>
+    <string name="btn_create_account">नए सदस्य? खाता बनाएं</string>
+    <string name="btn_admin_portal">प्रशासक लॉगिन</string>
+    <string name="btn_scan_qr">सदस्य QR सत्यापन</string>
+    <string name="switch_language">English / हिन्दी</string>
+    <string name="logout">लॉगआउट</string>
+
+    <string name="register_title">सदस्य पंजीकरण</string>
+    <string name="full_name_hint">पूरा नाम *</string>
+    <string name="guardian_name_hint">पिता / पति का नाम *</string>
+    <string name="mobile_hint">मोबाइल नंबर (10 अंक) *</string>
+    <string name="dob_hint">जन्म तिथि (YYYY-MM-DD) *</string>
+    <string name="gender_label">लिंग *</string>
+    <string name="gender_male">पुरुष</string>
+    <string name="gender_female">महिला</string>
+    <string name="gender_other">अन्य</string>
+    <string name="village_hint">ग्राम *</string>
+    <string name="district_hint">जिला *</string>
+    <string name="state_hint">राज्य *</string>
+    <string name="address_hint">पूरा पता *</string>
+    <string name="joining_date_hint">सदस्यता तिथि (YYYY-MM-DD) *</string>
+    <string name="btn_select_photo">प्रोफ़ाइल फ़ोटो चुनें *</string>
+    <string name="btn_submit_registration">आवेदन जमा करें</string>
+
+    <string name="member_dashboard_title">सदस्य डैशबोर्ड</string>
+    <string name="admin_dashboard_title">प्रशासक डैशबोर्ड</string>
+    <string name="membership_status">सदस्यता स्थिति</string>
+    <string name="membership_number">सदस्यता क्रमांक</string>
+    <string name="btn_view_card">डिजिटल सदस्यता कार्ड</string>
+    <string name="btn_announcements">सूचनाएं</string>
+    <string name="btn_meetings">आगामी बैठकें</string>
+    <string name="btn_request_correction">प्रोफ़ाइल सुधार अनुरोध</string>
+    <string name="btn_complete_registration">सदस्य पंजीकरण पूरा करें</string>
+
+    <string name="total_members">कुल</string>
+    <string name="approved_members">स्वीकृत</string>
+    <string name="pending_members">लंबित</string>
+    <string name="rejected_members">अस्वीकृत</string>
+    <string name="btn_manage_members">सदस्य प्रबंधन</string>
+    <string name="btn_export_csv">CSV निर्यात करें</string>
+    <string name="btn_manage_announcements">सूचनाएं प्रबंधित करें</string>
+    <string name="btn_manage_meetings">बैठकें प्रबंधित करें</string>
+
+    <string name="search_members_hint">नाम, मोबाइल, ग्राम या क्रमांक से खोजें</string>
+    <string name="btn_approve">स्वीकृत करें</string>
+    <string name="btn_reject">अस्वीकृत करें</string>
+    <string name="btn_suspend">निलंबित करें</string>
+    <string name="btn_edit_member">विवरण संपादित करें</string>
+
+    <string name="digital_card_title">डिजिटल सदस्यता कार्ड</string>
+    <string name="btn_save_image">इमेज सहेजें</string>
+    <string name="btn_save_pdf">PDF सहेजें</string>
+    <string name="btn_share_card">कार्ड साझा करें</string>
+
+    <string name="verify_member_title">सदस्य सत्यापन</string>
+    <string name="verified_badge">अधिकृत सत्यापित सदस्य</string>
+    <string name="empty_list">कोई डेटा नहीं मिला</string>
+    <string name="retry">पुनः प्रयास करें</string>
+    <string name="loading">लोड हो रहा है…</string>
+</resources>

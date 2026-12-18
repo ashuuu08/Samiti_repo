@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SamitiApp">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.LoginActivity" android:exported="false" />
+        <activity android:name=".activities.AdminLoginActivity" android:exported="false" />
+        <activity android:name=".activities.RegisterMemberActivity" android:exported="false" />
+        <activity android:name=".activities.MemberDashboardActivity" android:exported="false" />
+        <activity android:name=".activities.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".activities.MemberListActivity" android:exported="false" />
+        <activity android:name=".activities.MemberDetailActivity" android:exported="false" />
+        <activity android:name=".activities.DigitalCardActivity" android:exported="false" />
+        <activity android:name=".activities.VerifyMemberActivity" android:exported="false" />
+        <activity android:name=".activities.AnnouncementsActivity" android:exported="false" />
+        <activity android:name=".activities.MeetingsActivity" android:exported="false" />
+
+    </application>
+</manifest>
