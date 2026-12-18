@@ -33,13 +33,6 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Ensure Gradle Wrapper Jar Exists
-        run: |
-          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            gradle wrapper --gradle-version 8.7
-          fi
-          chmod +x gradlew
-
       - name: Configure Supabase Build Properties
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -49,7 +42,7 @@ jobs:
           echo "SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-your-anon-key}" >> local.properties
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
