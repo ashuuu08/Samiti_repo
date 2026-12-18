@@ -52,7 +52,7 @@ public class MeetingsActivity extends BaseActivity {
 
         boolean isAdmin = session.isAdmin() || getIntent().getBooleanExtra("isAdmin", false);
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
-        BottomNavHelper.setup(this, bottomNav, R.id.nav_meetings, isAdmin);
+        BottomNavHelper.setup(this, bottomNav, R.id.nav_home, isAdmin);
 
         FloatingActionButton fab = findViewById(R.id.fabAdd);
         if (isAdmin) {

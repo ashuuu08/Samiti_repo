@@ -13,7 +13,6 @@ import com.samiti.app.R;
 import com.samiti.app.models.Member;
 import com.samiti.app.utils.CardExporter;
 import com.samiti.app.utils.QrCodeGenerator;
-import java.io.File;
 
 public class DigitalCardActivity extends BaseActivity {
 
@@ -45,19 +44,19 @@ public class DigitalCardActivity extends BaseActivity {
         TextView tvCardStatus = findViewById(R.id.tvCardStatus);
 
         tvCardName.setText(member.fullName);
-        tvCardNumber.setText(member.membershipNumber);
+        tvCardNumber.setText("Member ID: " + member.membershipNumber);
         tvCardVillage.setText("Village: " + member.village);
-        tvCardJoining.setText("Joined: " + member.joiningDate);
-        tvCardStatus.setText(member.status);
+        tvCardJoining.setText("Joining Date: " + member.joiningDate);
+        tvCardStatus.setText("APPROVED".equals(member.status) ? "✓ Active Member" : member.status);
 
         int colorRes = "APPROVED".equals(member.status) ? R.color.status_approved : R.color.status_suspended;
         tvCardStatus.getBackground().setTint(ContextCompat.getColor(this, colorRes));
 
-        Glide.with(this).load(member.photoUrl).placeholder(R.drawable.ic_person_placeholder).into(ivCardPhoto);
+        Glide.with(this).load(member.photoUrl).placeholder(R.drawable.samiti_logo).into(ivCardPhoto);
 
         // Privacy-safe QR payload: contains only verification_token UUID
         String qrPayload = "SAMITI_VERIFY:" + member.verificationToken;
-        Bitmap qrBitmap = QrCodeGenerator.generateQrBitmap(qrPayload, 400);
+        Bitmap qrBitmap = QrCodeGenerator.generateQrBitmap(qrPayload, 420);
         if (qrBitmap != null) {
             ivQrCode.setImageBitmap(qrBitmap);
         }
@@ -66,8 +65,8 @@ public class DigitalCardActivity extends BaseActivity {
 
         findViewById(R.id.btnSaveImage).setOnClickListener(v -> {
             try {
-                File f = CardExporter.saveAsPng(this, cardView, fileName);
-                Toast.makeText(this, "Saved: " + f.getAbsolutePath(), Toast.LENGTH_LONG).show();
+                String path = CardExporter.saveAsPng(this, cardView, fileName);
+                Toast.makeText(this, "Saved to Gallery: " + path, Toast.LENGTH_LONG).show();
             } catch (Exception e) {
                 Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
@@ -75,8 +74,8 @@ public class DigitalCardActivity extends BaseActivity {
 
         findViewById(R.id.btnSavePdf).setOnClickListener(v -> {
             try {
-                File f = CardExporter.saveAsPdf(this, cardView, fileName);
-                Toast.makeText(this, "PDF Saved: " + f.getAbsolutePath(), Toast.LENGTH_LONG).show();
+                String path = CardExporter.saveAsPdf(this, cardView, fileName);
+                Toast.makeText(this, "Saved to Downloads: " + path, Toast.LENGTH_LONG).show();
             } catch (Exception e) {
                 Toast.makeText(this, "PDF failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
@@ -84,8 +83,7 @@ public class DigitalCardActivity extends BaseActivity {
 
         findViewById(R.id.btnShareCard).setOnClickListener(v -> {
             try {
-                File f = CardExporter.saveAsPng(this, cardView, fileName);
-                CardExporter.shareFile(this, f, "image/png");
+                CardExporter.shareCardImage(this, cardView, fileName);
             } catch (Exception e) {
                 Toast.makeText(this, "Share failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }

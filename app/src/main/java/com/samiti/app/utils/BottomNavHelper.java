@@ -7,8 +7,8 @@ import com.samiti.app.R;
 import com.samiti.app.activities.CommitteeActivity;
 import com.samiti.app.activities.FinanceActivity;
 import com.samiti.app.activities.GalleryActivity;
-import com.samiti.app.activities.MeetingsActivity;
 import com.samiti.app.activities.MemberDashboardActivity;
+import com.samiti.app.activities.VerifyMemberActivity;
 
 public class BottomNavHelper {
     public static void setup(Activity activity, BottomNavigationView bottomNav, int selectedItemId, boolean isAdmin) {
@@ -17,6 +17,11 @@ public class BottomNavHelper {
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == selectedItemId) return true;
+
+            if (id == R.id.nav_qr) {
+                activity.startActivity(new Intent(activity, VerifyMemberActivity.class));
+                return false;
+            }
 
             Intent intent = null;
             if (id == R.id.nav_home) {
@@ -27,8 +32,6 @@ public class BottomNavHelper {
                 intent = new Intent(activity, FinanceActivity.class);
             } else if (id == R.id.nav_gallery) {
                 intent = new Intent(activity, GalleryActivity.class);
-            } else if (id == R.id.nav_meetings) {
-                intent = new Intent(activity, MeetingsActivity.class);
             }
 
             if (intent != null) {

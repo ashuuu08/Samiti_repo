@@ -66,6 +66,14 @@ public class SettingsActivity extends BaseActivity {
             startActivity(wa);
         });
 
+        findViewById(R.id.btnShareApp).setOnClickListener(v -> {
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_TEXT,
+                    "श्री कृष्ण उत्सव समिति, पसला, अनूपपुर (Shree Krishna Utsav Samiti, Pasla, Anuppur) के आधिकारिक ऐप से जुड़ें! सहायता संपर्क: 9691207533");
+            startActivity(Intent.createChooser(share, "Share Samiti App"));
+        });
+
         btnAuthAction.setOnClickListener(v -> {
             if (session.isLoggedIn()) {
                 session.clearSession();

@@ -9,6 +9,10 @@
         android:icon="@android:drawable/ic_menu_agenda"
         android:title="@string/nav_committee" />
     <item
+        android:id="@+id/nav_qr"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="QR" />
+    <item
         android:id="@+id/nav_finance"
         android:icon="@android:drawable/ic_menu_sort_by_size"
         android:title="@string/nav_finance" />
@@ -16,8 +20,4 @@
         android:id="@+id/nav_gallery"
         android:icon="@android:drawable/ic_menu_gallery"
         android:title="@string/nav_gallery" />
-    <item
-        android:id="@+id/nav_meetings"
-        android:icon="@android:drawable/ic_menu_my_calendar"
-        android:title="@string/nav_meetings" />
 </menu>
