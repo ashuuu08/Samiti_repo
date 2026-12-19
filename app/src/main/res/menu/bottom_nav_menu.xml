@@ -10,8 +10,8 @@
         android:title="@string/nav_committee" />
     <item
         android:id="@+id/nav_qr"
-        android:icon="@drawable/ic_qr"
-        android:title="QR" />
+        android:enabled="false"
+        android:title="" />
     <item
         android:id="@+id/nav_finance"
         android:icon="@drawable/ic_finance"

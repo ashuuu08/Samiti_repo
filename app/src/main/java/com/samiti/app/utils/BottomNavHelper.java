@@ -2,6 +2,7 @@ package com.samiti.app.utils;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.view.View;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.samiti.app.R;
 import com.samiti.app.activities.CommitteeActivity;
@@ -12,6 +13,12 @@ import com.samiti.app.activities.VerifyMemberActivity;
 
 public class BottomNavHelper {
     public static void setup(Activity activity, BottomNavigationView bottomNav, int selectedItemId, boolean isAdmin) {
+        View fabQr = activity.findViewById(R.id.fabCenterQr);
+        if (fabQr != null) {
+            fabQr.setOnClickListener(v ->
+                    activity.startActivity(new Intent(activity, VerifyMemberActivity.class)));
+        }
+
         if (bottomNav == null) return;
         bottomNav.setSelectedItemId(selectedItemId);
         bottomNav.setOnItemSelectedListener(item -> {

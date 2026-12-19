@@ -11,13 +11,16 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.samiti.app.R;
 import com.samiti.app.adapters.AnnouncementAdapter;
 import com.samiti.app.models.Announcement;
 import com.samiti.app.repositories.ContentRepository;
 import com.samiti.app.repositories.MemberRepository;
 import com.samiti.app.utils.SessionManager;
+import com.samiti.app.utils.UiHelper;
 import java.util.List;
 
 public class AnnouncementsActivity extends BaseActivity {
@@ -106,25 +109,18 @@ public class AnnouncementsActivity extends BaseActivity {
     private void showAddOrEditDialog(Announcement existing) {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(40, 20, 40, 10);
 
-        EditText etTitle = new EditText(this);
-        etTitle.setHint("Title");
-        if (existing != null) etTitle.setText(existing.title);
-        layout.addView(etTitle);
+        TextInputEditText etTitle = UiHelper.addField(this, layout, "Title", existing != null ? existing.title : "", 0);
+        TextInputEditText etBody = UiHelper.addField(this, layout, "Announcement Details", existing != null ? existing.body : "", 0);
 
-        EditText etBody = new EditText(this);
-        etBody.setHint("Announcement Details");
-        if (existing != null) etBody.setText(existing.body);
-        layout.addView(etBody);
-
-        new AlertDialog.Builder(this)
-                .setTitle(existing == null ? "New Announcement" : "Edit Announcement")
-                .setView(layout)
-                .setPositiveButton("Save", (d, w) -> {
-                    String title = etTitle.getText().toString().trim();
-                    String body = etBody.getText().toString().trim();
+        final BottomSheetDialog[] holder = new BottomSheetDialog[1];
+        holder[0] = UiHelper.createSheet(this,
+                existing == null ? "New Announcement" : "Edit Announcement",
+                layout, "Save", v -> {
+                    String title = etTitle.getText() != null ? etTitle.getText().toString().trim() : "";
+                    String body = etBody.getText() != null ? etBody.getText().toString().trim() : "";
                     if (title.isEmpty() || body.isEmpty()) return;
+                    holder[0].dismiss();
                     if (existing == null) {
                         contentRepository.createAnnouncement(title, body, session.getUserId(),
                                 new MemberRepository.DataCallback<Announcement>() {
@@ -142,8 +138,7 @@ public class AnnouncementsActivity extends BaseActivity {
                                     }
                                 });
                     }
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+                });
+        holder[0].show();
     }
 }

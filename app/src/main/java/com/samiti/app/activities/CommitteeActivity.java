@@ -12,7 +12,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.samiti.app.R;
 import com.samiti.app.adapters.CommitteeAdapter;
 import com.samiti.app.models.CommitteeMember;
@@ -20,6 +22,7 @@ import com.samiti.app.repositories.ContentRepository;
 import com.samiti.app.repositories.MemberRepository;
 import com.samiti.app.utils.BottomNavHelper;
 import com.samiti.app.utils.SessionManager;
+import com.samiti.app.utils.UiHelper;
 import java.util.List;
 
 public class CommitteeActivity extends BaseActivity {
@@ -110,44 +113,24 @@ public class CommitteeActivity extends BaseActivity {
     private void showAddOrEditDialog(CommitteeMember existing) {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(40, 20, 40, 10);
 
-        EditText etName = new EditText(this);
-        etName.setHint("Member Name");
-        if (existing != null) etName.setText(existing.fullName);
-        layout.addView(etName);
+        TextInputEditText etName = UiHelper.addField(this, layout, "Member Name", existing != null ? existing.fullName : "", 0);
+        TextInputEditText etPad = UiHelper.addField(this, layout, "Pad / Designation (e.g., अध्यक्ष)", existing != null ? existing.designation : "", 0);
+        TextInputEditText etVillage = UiHelper.addField(this, layout, "Village", existing != null && existing.village != null ? existing.village : "Pasla", 0);
+        TextInputEditText etMobile = UiHelper.addField(this, layout, "Mobile Number", existing != null && existing.mobileNumber != null ? existing.mobileNumber : "", android.text.InputType.TYPE_CLASS_PHONE);
+        TextInputEditText etOrder = UiHelper.addField(this, layout, "Display Order (1 = top)", existing != null ? String.valueOf(existing.displayOrder) : "1", android.text.InputType.TYPE_CLASS_NUMBER);
 
-        EditText etPad = new EditText(this);
-        etPad.setHint("Pad / Designation (e.g., अध्यक्ष, कोषाध्यक्ष)");
-        if (existing != null) etPad.setText(existing.designation);
-        layout.addView(etPad);
-
-        EditText etVillage = new EditText(this);
-        etVillage.setText(existing != null && existing.village != null ? existing.village : "Pasla");
-        etVillage.setHint("Village");
-        layout.addView(etVillage);
-
-        EditText etMobile = new EditText(this);
-        etMobile.setHint("Mobile Number");
-        if (existing != null && existing.mobileNumber != null) etMobile.setText(existing.mobileNumber);
-        layout.addView(etMobile);
-
-        EditText etOrder = new EditText(this);
-        etOrder.setText(existing != null ? String.valueOf(existing.displayOrder) : "1");
-        etOrder.setHint("Display Order (1 = top)");
-        etOrder.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        layout.addView(etOrder);
-
-        new AlertDialog.Builder(this)
-                .setTitle(existing == null ? getString(R.string.btn_add_committee) : "Edit Member & Pad")
-                .setView(layout)
-                .setPositiveButton("Save", (d, w) -> {
-                    String name = etName.getText().toString().trim();
-                    String pad = etPad.getText().toString().trim();
-                    String village = etVillage.getText().toString().trim();
-                    String mobile = etMobile.getText().toString().trim();
-                    String orderStr = etOrder.getText().toString().trim();
+        final BottomSheetDialog[] holder = new BottomSheetDialog[1];
+        holder[0] = UiHelper.createSheet(this,
+                existing == null ? getString(R.string.btn_add_committee) : "Edit Member & Pad",
+                layout, "Save", v -> {
+                    String name = etName.getText() != null ? etName.getText().toString().trim() : "";
+                    String pad = etPad.getText() != null ? etPad.getText().toString().trim() : "";
+                    String village = etVillage.getText() != null ? etVillage.getText().toString().trim() : "";
+                    String mobile = etMobile.getText() != null ? etMobile.getText().toString().trim() : "";
+                    String orderStr = etOrder.getText() != null ? etOrder.getText().toString().trim() : "10";
                     if (name.isEmpty() || pad.isEmpty()) return;
+                    holder[0].dismiss();
                     int order = orderStr.isEmpty() ? 10 : Integer.parseInt(orderStr);
                     if (existing == null) {
                         contentRepository.createCommitteeMember(name, pad, mobile, village, "", order, session.getUserId(),
@@ -166,8 +149,7 @@ public class CommitteeActivity extends BaseActivity {
                                     }
                                 });
                     }
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+                });
+        holder[0].show();
     }
 }

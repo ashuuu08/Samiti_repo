@@ -218,6 +218,19 @@
                 android:text="@string/logout"
                 android:textColor="#FFFFFF"
                 app:cornerRadius="10dp" />
+
+            <TextView
+                android:id="@+id/tvPoweredBy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="Powered by Ashbit.in"
+                android:textColor="@color/primary_blue"
+                android:textSize="13sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

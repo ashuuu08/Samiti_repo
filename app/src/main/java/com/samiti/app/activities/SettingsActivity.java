@@ -82,5 +82,10 @@ public class SettingsActivity extends BaseActivity {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
         });
+
+        findViewById(R.id.tvPoweredBy).setOnClickListener(v -> {
+            Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse("https://ashbit.in"));
+            startActivity(web);
+        });
     }
 }
