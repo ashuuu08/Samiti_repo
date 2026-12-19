@@ -221,12 +221,12 @@ All tables reside in the `public` schema with **Row Level Security (RLS)** enabl
   - Status Colors: Approved (`#2E7D32`), Pending (`#EF6C00`), Rejected/Suspended (`#C62828`)
 - **Branding Header:** Displays **श्री कृष्ण उत्सव समिति, पसला, अनूपपुर** prominently on Splash, Login, Dashboards, and Digital Membership Card.
 
-### Bilingual Support (Hindi & English)
-- Default & English strings: `app/src/main/res/values/strings.xml`
-- Hindi strings: `app/src/main/res/values-hi/strings.xml`
-- App Name in Hindi: `श्री कृष्ण उत्सव समिति, पसला, अनूपपुर`
-- App Name in English: `Shree Krishna Utsav Samiti, Pasla, Anuppur`
-- In-app language toggle (Hindi ↔ English) persisted via `SharedPreferences`.
+### Bilingual Support & Themes
+- **Default Language:** English (`values/strings.xml`), switchable anytime to Hindi (`values-hi/strings.xml`) from Login or Settings.
+- **Warm Cream Light Theme (`values/colors.xml`):** Background `#FAF6EE`, Cards `#FFFDF8`, Royal Navy `#163A6B`, Saffron-Gold `#D9822B`.
+- **Midnight Dark Theme (`values-night/colors.xml`):** Background `#0F172A`, Cards `#1E293B`, Sky Blue `#3B82F6`, Amber `#F59E0B`.
+- **Material Vector Icons:** Custom vector drawables (`ic_home`, `ic_committee`, `ic_qr`, `ic_finance`, `ic_gallery`, `ic_notices`, `ic_meetings`, `ic_support`, `ic_settings`) across bottom navigation and dashboard tiles.
+- **Settings & Support (`SettingsActivity`):** Account profile, Language toggle, Dark/Light mode switch, Share App, Login/Logout, and Help & Support (`9691207533` Call & WhatsApp).
 
 ### UX States
 Every list and network screen implements:

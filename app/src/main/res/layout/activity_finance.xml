@@ -128,6 +128,48 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
+        <ProgressBar
+            android:id="@+id/progressFinanceRatio"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="14dp"
+            android:max="100"
+            android:progress="100"
+            android:progressTint="@color/status_approved"
+            android:progressBackgroundTint="@color/status_rejected" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFinance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingTop="6dp"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="All" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipChanda"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chanda" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipKharch"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kharch" />
+        </com.google.android.material.chip.ChipGroup>
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"

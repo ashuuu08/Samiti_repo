@@ -66,7 +66,17 @@ public class GalleryActivity extends BaseActivity {
 
         RecyclerView rv = findViewById(R.id.recyclerGallery);
         rv.setLayoutManager(new GridLayoutManager(this, 2));
-        adapter = new GalleryAdapter(this::showFullScreenPhoto);
+        adapter = new GalleryAdapter(new GalleryAdapter.OnPhotoClickListener() {
+            @Override
+            public void onPhotoClick(GalleryItem item) {
+                showFullScreenPhoto(item);
+            }
+
+            @Override
+            public void onPhotoLongClick(GalleryItem item) {
+                if (isAdmin) showAdminOptions(item);
+            }
+        });
         rv.setAdapter(adapter);
 
         FloatingActionButton fab = findViewById(R.id.fabAdd);
@@ -160,6 +170,64 @@ public class GalleryActivity extends BaseActivity {
                         }
                     });
                 })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showAdminOptions(GalleryItem item) {
+        new AlertDialog.Builder(this)
+                .setTitle(item.title)
+                .setItems(new String[]{"Edit Title/Date", "Delete Photo"}, (d, which) -> {
+                    if (which == 0) showEditDialog(item);
+                    else confirmDelete(item);
+                })
+                .show();
+    }
+
+    private void showEditDialog(GalleryItem item) {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(40, 20, 40, 10);
+
+        EditText etTitle = new EditText(this);
+        etTitle.setText(item.title);
+        etTitle.setHint("Title");
+        layout.addView(etTitle);
+
+        EditText etDate = new EditText(this);
+        etDate.setText(item.eventDate);
+        etDate.setHint("Date (YYYY-MM-DD)");
+        layout.addView(etDate);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Edit Photo Info")
+                .setView(layout)
+                .setPositiveButton("Save", (d, w) -> {
+                    String t = etTitle.getText().toString().trim();
+                    String dt = etDate.getText().toString().trim();
+                    if (t.isEmpty()) return;
+                    contentRepository.updateGalleryItem(item.id, t, dt, new MemberRepository.DataCallback<Boolean>() {
+                        @Override public void onSuccess(Boolean ok) { loadGallery(); }
+                        @Override public void onError(String msg) {
+                            Toast.makeText(GalleryActivity.this, msg, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void confirmDelete(GalleryItem item) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Photo?")
+                .setMessage(item.title)
+                .setPositiveButton("Delete", (d, w) -> contentRepository.deleteGalleryItem(item.id,
+                        new MemberRepository.DataCallback<Boolean>() {
+                            @Override public void onSuccess(Boolean ok) { loadGallery(); }
+                            @Override public void onError(String msg) {
+                                Toast.makeText(GalleryActivity.this, msg, Toast.LENGTH_SHORT).show();
+                            }
+                        }))
                 .setNegativeButton("Cancel", null)
                 .show();
     }

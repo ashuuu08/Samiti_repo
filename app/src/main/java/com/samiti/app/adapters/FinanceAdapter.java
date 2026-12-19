@@ -16,7 +16,18 @@ import java.util.Locale;
 
 public class FinanceAdapter extends RecyclerView.Adapter<FinanceAdapter.ViewHolder> {
 
+    public interface OnItemClickListener {
+        void onItemClick(FinanceRecord item);
+    }
+
     private final List<FinanceRecord> items = new ArrayList<>();
+    private OnItemClickListener listener;
+
+    public FinanceAdapter() {}
+
+    public FinanceAdapter(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<FinanceRecord> newItems) {
         items.clear();
@@ -42,6 +53,9 @@ public class FinanceAdapter extends RecyclerView.Adapter<FinanceAdapter.ViewHold
         holder.tvAmount.setText(String.format(Locale.US, "%s₹%.0f", isChanda ? "+" : "-", r.amount));
         holder.tvAmount.setTextColor(ContextCompat.getColor(ctx,
                 isChanda ? R.color.status_approved : R.color.status_rejected));
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(r);
+        });
     }
 
     @Override

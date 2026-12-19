@@ -16,7 +16,18 @@ import java.util.List;
 
 public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.ViewHolder> {
 
+    public interface OnItemClickListener {
+        void onItemClick(CommitteeMember item);
+    }
+
     private final List<CommitteeMember> items = new ArrayList<>();
+    private OnItemClickListener listener;
+
+    public CommitteeAdapter() {}
+
+    public CommitteeAdapter(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<CommitteeMember> newItems) {
         items.clear();
@@ -40,7 +51,10 @@ public class CommitteeAdapter extends RecyclerView.Adapter<CommitteeAdapter.View
         String sub = (m.village != null ? m.village : "")
                 + (m.mobileNumber != null && !m.mobileNumber.isEmpty() ? " • " + m.mobileNumber : "");
         holder.tvSub.setText(sub);
-        Glide.with(ctx).load(m.photoUrl).placeholder(R.drawable.ic_person_placeholder).into(holder.ivPhoto);
+        Glide.with(ctx).load(m.photoUrl).placeholder(R.drawable.samiti_logo).into(holder.ivPhoto);
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(m);
+        });
     }
 
     @Override

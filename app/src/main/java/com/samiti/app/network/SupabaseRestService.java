@@ -52,6 +52,10 @@ public interface SupabaseRestService {
     @POST("rest/v1/announcements")
     Call<List<Announcement>> createAnnouncement(@Body Map<String, Object> payload);
 
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/announcements")
+    Call<List<Announcement>> updateAnnouncement(@Query("id") String eqId, @Body Map<String, Object> payload);
+
     @DELETE("rest/v1/announcements")
     Call<Void> deleteAnnouncement(@Query("id") String eqId);
 
@@ -61,6 +65,10 @@ public interface SupabaseRestService {
     @Headers("Prefer: return=representation")
     @POST("rest/v1/meetings")
     Call<List<Meeting>> createMeeting(@Body Map<String, Object> payload);
+
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/meetings")
+    Call<List<Meeting>> updateMeeting(@Query("id") String eqId, @Body Map<String, Object> payload);
 
     @DELETE("rest/v1/meetings")
     Call<Void> deleteMeeting(@Query("id") String eqId);
@@ -76,6 +84,10 @@ public interface SupabaseRestService {
     @POST("rest/v1/gallery")
     Call<List<GalleryItem>> createGalleryItem(@Body Map<String, Object> payload);
 
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/gallery")
+    Call<List<GalleryItem>> updateGalleryItem(@Query("id") String eqId, @Body Map<String, Object> payload);
+
     @DELETE("rest/v1/gallery")
     Call<Void> deleteGalleryItem(@Query("id") String eqId);
 
@@ -86,6 +98,10 @@ public interface SupabaseRestService {
     @POST("rest/v1/finance_records")
     Call<List<FinanceRecord>> createFinanceRecord(@Body Map<String, Object> payload);
 
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/finance_records")
+    Call<List<FinanceRecord>> updateFinanceRecord(@Query("id") String eqId, @Body Map<String, Object> payload);
+
     @DELETE("rest/v1/finance_records")
     Call<Void> deleteFinanceRecord(@Query("id") String eqId);
 
@@ -95,6 +111,10 @@ public interface SupabaseRestService {
     @Headers("Prefer: return=representation")
     @POST("rest/v1/committee_members")
     Call<List<CommitteeMember>> createCommitteeMember(@Body Map<String, Object> payload);
+
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/committee_members")
+    Call<List<CommitteeMember>> updateCommitteeMember(@Query("id") String eqId, @Body Map<String, Object> payload);
 
     @DELETE("rest/v1/committee_members")
     Call<Void> deleteCommitteeMember(@Query("id") String eqId);

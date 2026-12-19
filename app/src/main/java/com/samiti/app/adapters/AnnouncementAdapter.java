@@ -12,7 +12,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AnnouncementAdapter extends RecyclerView.Adapter<AnnouncementAdapter.ViewHolder> {
+
+    public interface OnItemClickListener {
+        void onItemClick(Announcement item);
+    }
+
     private final List<Announcement> items = new ArrayList<>();
+    private OnItemClickListener listener;
+
+    public AnnouncementAdapter() {}
+
+    public AnnouncementAdapter(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<Announcement> newItems) {
         items.clear();
@@ -34,6 +46,9 @@ public class AnnouncementAdapter extends RecyclerView.Adapter<AnnouncementAdapte
         holder.tvBody.setText(a.body);
         holder.tvDate.setText(a.createdAt != null && a.createdAt.length() >= 10
                 ? a.createdAt.substring(0, 10) : "");
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(a);
+        });
     }
 
     @Override

@@ -12,7 +12,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MeetingAdapter extends RecyclerView.Adapter<MeetingAdapter.ViewHolder> {
+
+    public interface OnItemClickListener {
+        void onItemClick(Meeting item);
+    }
+
     private final List<Meeting> items = new ArrayList<>();
+    private OnItemClickListener listener;
+
+    public MeetingAdapter() {}
+
+    public MeetingAdapter(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<Meeting> newItems) {
         items.clear();
@@ -33,6 +45,9 @@ public class MeetingAdapter extends RecyclerView.Adapter<MeetingAdapter.ViewHold
         holder.tvTitle.setText(m.title);
         holder.tvDateTimeVenue.setText(m.meetingDate + " • " + m.meetingTime + " • " + m.venue);
         holder.tvAgenda.setText(m.agenda);
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(m);
+        });
     }
 
     @Override

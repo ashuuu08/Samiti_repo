@@ -248,4 +248,98 @@ public class ContentRepository {
             }
         });
     }
+
+    public void updateAnnouncement(String id, String title, String body, MemberRepository.DataCallback<Boolean> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", title);
+        payload.put("body", body);
+        restService.updateAnnouncement("eq." + id, payload).enqueue(listBooleanCallback("Failed to update announcement", callback));
+    }
+
+    public void deleteAnnouncement(String id, MemberRepository.DataCallback<Boolean> callback) {
+        restService.deleteAnnouncement("eq." + id).enqueue(voidCallback("Failed to delete announcement", callback));
+    }
+
+    public void updateMeeting(String id, String title, String agenda, String date, String time, String venue, MemberRepository.DataCallback<Boolean> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", title);
+        payload.put("agenda", agenda);
+        payload.put("meeting_date", date);
+        payload.put("meeting_time", time);
+        payload.put("venue", venue);
+        restService.updateMeeting("eq." + id, payload).enqueue(listBooleanCallback("Failed to update meeting", callback));
+    }
+
+    public void deleteMeeting(String id, MemberRepository.DataCallback<Boolean> callback) {
+        restService.deleteMeeting("eq." + id).enqueue(voidCallback("Failed to delete meeting", callback));
+    }
+
+    public void updateGalleryItem(String id, String title, String eventDate, MemberRepository.DataCallback<Boolean> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", title);
+        payload.put("event_date", eventDate);
+        restService.updateGalleryItem("eq." + id, payload).enqueue(listBooleanCallback("Failed to update photo", callback));
+    }
+
+    public void deleteGalleryItem(String id, MemberRepository.DataCallback<Boolean> callback) {
+        restService.deleteGalleryItem("eq." + id).enqueue(voidCallback("Failed to delete photo", callback));
+    }
+
+    public void updateFinanceRecord(String id, String type, String title, String personName, double amount, String date, MemberRepository.DataCallback<Boolean> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("record_type", type);
+        payload.put("title", title);
+        payload.put("person_name", personName);
+        payload.put("amount", amount);
+        payload.put("record_date", date);
+        restService.updateFinanceRecord("eq." + id, payload).enqueue(listBooleanCallback("Failed to update entry", callback));
+    }
+
+    public void deleteFinanceRecord(String id, MemberRepository.DataCallback<Boolean> callback) {
+        restService.deleteFinanceRecord("eq." + id).enqueue(voidCallback("Failed to delete entry", callback));
+    }
+
+    public void updateCommitteeMember(String id, String name, String designation, String mobile, String village, int order, MemberRepository.DataCallback<Boolean> callback) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("full_name", name);
+        payload.put("designation", designation);
+        payload.put("mobile_number", mobile);
+        payload.put("village", village);
+        payload.put("display_order", order);
+        restService.updateCommitteeMember("eq." + id, payload).enqueue(listBooleanCallback("Failed to update member", callback));
+    }
+
+    public void deleteCommitteeMember(String id, MemberRepository.DataCallback<Boolean> callback) {
+        restService.deleteCommitteeMember("eq." + id).enqueue(voidCallback("Failed to delete member", callback));
+    }
+
+    private <T> Callback<List<T>> listBooleanCallback(String errorMsg, MemberRepository.DataCallback<Boolean> callback) {
+        return new Callback<List<T>>() {
+            @Override
+            public void onResponse(Call<List<T>> call, Response<List<T>> response) {
+                if (response.isSuccessful()) callback.onSuccess(true);
+                else callback.onError(errorMsg + " (" + response.code() + ")");
+            }
+
+            @Override
+            public void onFailure(Call<List<T>> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        };
+    }
+
+    private Callback<Void> voidCallback(String errorMsg, MemberRepository.DataCallback<Boolean> callback) {
+        return new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                if (response.isSuccessful()) callback.onSuccess(true);
+                else callback.onError(errorMsg + " (" + response.code() + ")");
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        };
+    }
 }

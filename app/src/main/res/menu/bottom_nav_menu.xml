@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_home"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_home"
         android:title="@string/nav_home" />
     <item
         android:id="@+id/nav_committee"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_committee"
         android:title="@string/nav_committee" />
     <item
         android:id="@+id/nav_qr"
-        android:icon="@android:drawable/ic_menu_camera"
+        android:icon="@drawable/ic_qr"
         android:title="QR" />
     <item
         android:id="@+id/nav_finance"
-        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:icon="@drawable/ic_finance"
         android:title="@string/nav_finance" />
     <item
         android:id="@+id/nav_gallery"
-        android:icon="@android:drawable/ic_menu_gallery"
+        android:icon="@drawable/ic_gallery"
         android:title="@string/nav_gallery" />
 </menu>

@@ -18,6 +18,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<GalleryAdapter.ViewHold
 
     public interface OnPhotoClickListener {
         void onPhotoClick(GalleryItem item);
+        void onPhotoLongClick(GalleryItem item);
     }
 
     private final List<GalleryItem> items = new ArrayList<>();
@@ -48,6 +49,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<GalleryAdapter.ViewHold
         holder.tvDate.setText(item.eventDate != null ? item.eventDate : "");
         Glide.with(ctx).load(item.imageUrl).placeholder(R.drawable.ic_person_placeholder).into(holder.ivPhoto);
         holder.itemView.setOnClickListener(v -> listener.onPhotoClick(item));
+        holder.itemView.setOnLongClickListener(v -> {
+            listener.onPhotoLongClick(item);
+            return true;
+        });
     }
 
     @Override
